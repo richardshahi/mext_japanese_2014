@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEXT 2014 — Japanese Exam</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Hiragino Sans','Yu Gothic',sans-serif;background:#f8fafc;color:#1e293b;padding:20px;min-height:100vh}
+.container{max-width:760px;margin:0 auto;background:#fff;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.1);padding:24px}
+.hdr{padding-bottom:14px;border-bottom:1px solid #e2e8f0;margin-bottom:16px}
+.hdr h1{font-size:17px;font-weight:600;color:#0f172a}
+.hdr p{font-size:13px;color:#64748b;margin-top:4px}
+.level-tabs{display:flex;gap:8px;margin-bottom:16px}
+.level-tab{font-size:13px;padding:6px 16px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;cursor:pointer;color:#475569;font-weight:500;transition:all .15s}
+.level-tab:hover{background:#f1f5f9}
+.level-tab.active{background:#7c3aed;color:#fff;border-color:#7c3aed}
+.level-badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;margin-right:6px}
+.badge-a{background:#dbeafe;color:#1e40af}
+.badge-b{background:#fef9c3;color:#713f12}
+.badge-c{background:#fce7f3;color:#831843}
+.sec-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.sec-tab{font-size:12px;padding:4px 10px;border:1px solid #e2e8f0;border-radius:6px;background:#fff;cursor:pointer;color:#64748b;transition:all .15s}
+.sec-tab:hover{background:#f8fafc}
+.sec-tab.active{background:#334155;color:#fff;border-color:#334155}
+.sec-title{font-size:12px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.instr{font-size:13px;color:#64748b;font-style:italic;margin-bottom:14px;line-height:1.5}
+.qblock{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:14px;margin-bottom:10px}
+.qblock.correct{border-color:#16a34a;background:#f0fdf4}
+.qblock.wrong{border-color:#dc2626;background:#fef2f2}
+.qblock.self-mark{border-color:#d97706;background:#fffbeb}
+.qtxt{font-size:14px;line-height:1.7;color:#1e293b;margin-bottom:10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+@media(max-width:500px){.opts{grid-template-columns:1fr}}
+.opt{font-size:13px;padding:8px 12px;border:1px solid #e2e8f0;border-radius:6px;background:#fafafa;cursor:pointer;text-align:left;color:#334155;transition:all .15s;line-height:1.4}
+.opt:hover:not([disabled]){background:#eff6ff;border-color:#93c5fd}
+.opt.sel{background:#dbeafe;border-color:#2563eb;color:#1e40af;font-weight:500}
+.opt.ok{background:#dcfce7!important;border-color:#16a34a!important;color:#14532d!important;font-weight:600}
+.opt.bad{background:#fee2e2!important;border-color:#dc2626!important;color:#7f1d1d!important}
+.opt[disabled]{cursor:default}
+.fb{font-size:12px;margin-top:8px;color:#64748b;padding:6px 8px;background:rgba(0,0,0,.03);border-radius:4px;line-height:1.6}
+.fb strong{color:#0f172a}
+.write-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start;margin-bottom:8px}
+@media(max-width:500px){.write-row{grid-template-columns:1fr}}
+.write-q{font-size:14px;line-height:1.6;color:#1e293b}
+.write-input{font-size:14px;padding:6px 10px;border:1px solid #e2e8f0;border-radius:6px;background:#fafafa;color:#1e293b;width:100%;font-family:inherit}
+.write-input:focus{outline:none;border-color:#7c3aed;background:#faf5ff}
+.write-ans{font-size:13px;padding:6px 10px;border-radius:6px;background:#f0fdf4;border:1px solid #16a34a;color:#14532d;font-weight:500;display:none}
+.write-ans.show{display:block}
+.nav{display:flex;gap:8px;margin-top:18px;align-items:center;flex-wrap:wrap;padding-top:14px;border-top:1px solid #f1f5f9}
+.btn{font-size:13px;padding:8px 18px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;cursor:pointer;color:#334155;font-weight:500;transition:all .15s}
+.btn:hover{background:#f8fafc;border-color:#94a3b8}
+.btn.primary{background:#7c3aed;color:#fff;border-color:#7c3aed}
+.btn.primary:hover{background:#6d28d9}
+.btn.green{background:#16a34a;color:#fff;border-color:#16a34a}
+.btn.green:hover{background:#15803d}
+.prog{font-size:12px;color:#94a3b8;margin-left:auto}
+.scorebox{border:1px solid #e2e8f0;border-radius:12px;padding:24px;margin-bottom:20px;background:#fff}
+.score-level{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid #f1f5f9}
+.score-level:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.slevel-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.slevel-title{font-size:15px;font-weight:600;color:#0f172a}
+.slevel-score{font-size:22px;font-weight:700;color:#0f172a}
+.ssecs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+@media(max-width:500px){.ssecs{grid-template-columns:repeat(2,1fr)}}
+.ssec{background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;padding:10px;text-align:center}
+.ssec-label{font-size:11px;color:#94a3b8;font-weight:600;text-transform:uppercase;margin-bottom:3px}
+.ssec-val{font-size:18px;font-weight:700;color:#1e293b}
+.ssec-note{font-size:10px;color:#94a3b8;margin-top:2px}
+.total-row{background:#f8fafc;border-radius:8px;padding:16px;text-align:center;margin-bottom:20px}
+.total-big{font-size:48px;font-weight:700;color:#0f172a;line-height:1}
+.total-sub{font-size:14px;color:#64748b;margin-top:6px}
+.grade{display:inline-block;margin-top:8px;padding:4px 14px;border-radius:20px;font-size:13px;font-weight:600}
+.grade.high{background:#dcfce7;color:#14532d}
+.grade.mid{background:#fef9c3;color:#713f12}
+.grade.low{background:#fee2e2;color:#7f1d1d}
+.self-note{font-size:12px;color:#92400e;background:#fef9c3;border:1px solid #fcd34d;border-radius:6px;padding:8px 10px;margin-bottom:14px}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="hdr">
+    <h1>MEXT 2014 — Japanese Qualifying Exam（日本語）</h1>
+    <p>Three levels: A Elementary · B Intermediate · C Advanced &nbsp;|&nbsp; No time limit</p>
+  </div>
+
+  <div class="level-tabs">
+    <button class="level-tab active" onclick="switchLevel(0)"><span class="level-badge badge-a">A</span>Elementary</button>
+    <button class="level-tab" onclick="switchLevel(1)"><span class="level-badge badge-b">B</span>Intermediate</button>
+    <button class="level-tab" onclick="switchLevel(2)"><span class="level-badge badge-c">C</span>Advanced</button>
+  </div>
+
+  <div class="sec-tabs" id="secTabs"></div>
+  <div id="main"></div>
+  <div class="nav" id="navBar">
+    <button class="btn" id="prevBtn" onclick="move(-1)">← Prev</button>
+    <button class="btn" id="nextBtn" onclick="move(1)">Next →</button>
+    <button class="btn primary" id="subBtn" style="display:none" onclick="submitExam()">Submit exam</button>
+    <span class="prog" id="prog"></span>
+  </div>
+</div>
+
+<script>
+var LEVELS=[
+// ─── LEVEL A: ELEMENTARY ─────────────────────────────────────────────────────
+{id:'A',label:'A — Elementary',secs:[
+  {id:'A_I',label:'I — 文法',instr:'　　に入る一番てきとうなものをA〜Dの中から一つえらびなさい。',type:'mcq',qs:[
+    {q:'1. きのう プール_____ およぎました。',opts:['A を','B に','C で','D が'],a:'A'},
+    {q:'2. たいふうが きています。はやく いえに _____が いいです。',opts:['A かえるまで','B かえると','C かえったほう','D かえったから'],a:'C'},
+    {q:'3. うちから だいがくまで ２０ぶん_____ かかります。',opts:['A など','B で','C ごろ','D ぐらい'],a:'D'},
+    {q:'4. ちょっと うるさいので、テレビを _____ください。',opts:['A けして','B きえて','C おれて','D おこって'],a:'A'},
+    {q:'5. わたしが _____ りょうりです。どうぞ めしあがってください。',opts:['A つつんだ','B つけた','C つくった','D つかった'],a:'C'},
+    {q:'6. きのうの おまつりは 外国人が _____そうです。',opts:['A 多く','B 多かった','C 多いだった','D 多いかった'],a:'B'},
+    {q:'7. このなつは ふじさんに のぼって_____ つもりです。',opts:['A みる','B する','C いる','D ある'],a:'A'},
+    {q:'8. あたらしい パソコンを かう_____ アルバイトを しています。',opts:['A ように','B ままに','C ほどに','D ために'],a:'D'},
+    {q:'9. きょう だいじな かいぎが あることを _____ わすれていました。',opts:['A ゆっくり','B はっきり','C すっかり','D しっかり'],a:'C'},
+    {q:'10. わたしは にほんの おんがくに _____ が あります。',opts:['A ばんぐみ','B もんだい','C しんぱい','D きょうみ'],a:'D'},
+  ]},
+  {id:'A_II',label:'II — 語彙',instr:'_____ とかんけいがあるものをA〜Dの中から一つえらびなさい。',type:'mcq',qs:[
+    {q:'1. きのう ともだちの おみまいに いきました。',opts:['A がっこうへ いきました','B くうこうへ いきました','C びょういんへ いきました','D ゆうびんきょくへ いきました'],a:'C'},
+    {q:'2. その ニュースを きいて びっくりしました。',opts:['A おどろきました','B つかれました','C よろこびました','D わすれました'],a:'A'},
+    {q:'3. 日本には あんな どうぶつは あまり いません。',opts:['A すばらしいです','B はずかしいです','C むずかしいです','D めずらしいです'],a:'D'},
+    {q:'4. ドアが すこし あいています。',opts:['A しまいません','B しまっていません','C しめておきません','D しめません'],a:'B'},
+    {q:'5. この コップは きたないです。',opts:['A とれています','B やぶれています','C よごれています','D われています'],a:'C'},
+    {q:'6. えきの ちかくに 本やが あります。',opts:['A 本やは ちかくの えきに あります','B 本やは えきの ちかくです','C えきは ちかく 本やに なります','D えきは ちかい 本やです'],a:'B'},
+    {q:'7. きのう ２５さいに なりました。',opts:['A きのうは おしょうがつでした','B きのうは こどものひでした','C きのうは たんじょうびでした','D きのうは なつやすみでした'],a:'C'},
+    {q:'8. いつも さとうを いれて コーヒーを のみます。',opts:['A あまい コーヒーが すきです','B うすい コーヒーが すきです','C からい コーヒーが すきです','D にがい コーヒーが すきです'],a:'A'},
+    {q:'9. これは リーさんが 山田さんに かりた じしょです。',opts:['A このじしょは としょかんのです','B このじしょは 山田さんのです','C このじしょは リーさんのです','D このじしょは わたしのです'],a:'B'},
+    {q:'10. のどが かわきました。',opts:['A うちへ かえりたいです','B おんがくが ききたいです','C シャワーが あびたいです','D みずが のみたいです'],a:'D'},
+  ]},
+  {id:'A_III',label:'III — 会話',instr:'_____ に入る一番てきとうなものをA〜Dの中から一つえらびなさい。',type:'mcq',qs:[
+    {q:'1. 田中さん：「みなさん、こちらは グエンさんです。グエンさんは ベトナムの 学生です。」\nグエンさん：「はじめまして。グエンです。_____。」',opts:['A どうぞ、よろしく','B こんにちは','C お元気ですか','D しつれいします'],a:'A'},
+    {q:'2. オウさん：「マナさん、今度の 土曜日、いっしょに 美術館に 行きませんか。」\nマナさん：「ごめんなさい。_____。」\nオウさん：「じゃあ 仕方ないね。また 別の 機会にね。」',opts:['A あの日、別の 約束が あるの','B その日、用事が あるの','C この日、母が 家に 来るの','D どの日、約束が ないの'],a:'B'},
+    {q:'3. 田中さん：「おはようございます。」\nキムさん：「おはようございます。」\n田中さん：「そのシャツ、きれい_____。」\nキムさん：「ありがとうございます。昨日 買いました。」\n田中さん：「そうですか。すごく いいですよ。」',opts:['A ですか','B ですね','C でしょう','D でした'],a:'B'},
+    {q:'4. 田中さん：「どちらから いらっしゃいましたか。」\nニメーシャさん：「スリランカから_____。」',opts:['A いらっしゃいました','B 来られました','C まいりました','D 行きました'],a:'C'},
+    {q:'5. マナさん：「おそくなって、ごめんなさい。」\n先生：「あなたが 一番 おそいですよ。これからは 気を つけて ください。」\nマナさん：「すみません。気を つけます。」\n先生：「さあ、これで みんな いますね。_____ 出発しましょう。」',opts:['A それから','B だから','C いま','D じゃあ'],a:'D'},
+  ]},
+  {id:'A_IV',label:'IV — 漢字・書き方',instr:'①〜⑧の漢字の読み方をひらがなで書きなさい。また、(1)〜(7)のひらがなを漢字で書きなさい。',type:'write',
+    kanjis:[
+      {n:'①',q:'東',a:'ひがし'},
+      {n:'②',q:'村',a:'むら'},
+      {n:'③',q:'写真',a:'しゃしん'},
+      {n:'④',q:'送って',a:'おくって'},
+      {n:'⑤',q:'九時',a:'くじ'},
+      {n:'⑥',q:'練習',a:'れんしゅう'},
+      {n:'⑦',q:'鳥',a:'とり'},
+      {n:'⑧',q:'目',a:'め'},
+    ],
+    hiras:[
+      {n:'(1)',q:'みせ',a:'店'},
+      {n:'(2)',q:'ひゃく',a:'百'},
+      {n:'(3)',q:'はな',a:'花'},
+      {n:'(4)',q:'いけ',a:'池'},
+      {n:'(5)',q:'か',a:'借'},
+      {n:'(6)',q:'あね',a:'姉'},
+      {n:'(7)',q:'ふく',a:'服'},
+    ]
+  },
+  {id:'A_V',label:'V — 読解',instr:'次の文を読んで、あとの問いに答えなさい。答えはA〜Dの中から一つ選びなさい。',type:'mcq',qs:[
+    {q:'(1) 私は３人きょうだいです。兄と 妹と 私です。兄は 大学３年生で、今、化学工学を 勉強しています。卒業まであと一年ですが、大学院に 進学しようと 思っているので、まだ 学生生活が 長く なりそうです。妹は 高校２年生で、私と 学年が 一つしか 変わりません。だから 妹と 私はとても 仲がいいです。私はときどき 妹に 勉強を 教えてあげたりします。\n\n問い１：文の内容に合っているものはどれですか。',opts:['A 兄はもう１年だけ 大学院で 勉強しようと 思っています','B 私は 妹から 勉強を 教えてもらうことがあります','C きょうだいの 中で、私が 一番 若いです','D 私は 高校３年生です'],a:'D'},
+    {q:'問い２：(2)もし 電気が 止まったら、毎日の 生活は どれくらい 不便に なるでしょうか。テレビ、冷蔵庫、パソコン、携帯電話がない 生活は 今ではもう 考えられません。電気がないと 困るのは、電気製品だけではありません。トイレや 台所などで 水が 使えなく なります。マンションやビルなどの 高い 建物では、電気の 力で 水を 高いところまで 運んでいるからです。\n\n文の内容に合っているものはどれですか。',opts:['A テレビ、冷蔵庫、パソコン、携帯電話は、不便な 電気製品です','B マンションやビルで 水を 使うには、電気が 必要です','C トイレや 台所は 水を 使うところではありません','D 電気は、電気製品以外には 使われません'],a:'B'},
+    {q:'問い３：(3)勉強するには 辞書が 必要です。私が 高校生の 頃は、外国語の 辞書や 日本語の 古語を 調べる 辞書をいつも 持ち歩いていました。かばんの 中には 何冊も 辞書が 入っているのが 普通でした。ところが 最近の 学生の かばんには、小さくて、厚さ１cmほどの 薄い 辞書が たった一冊しか 入っていません。この 辞書は 電子辞書という もので、この 中には いろいろな 種類の 辞書が 何冊も 入っていて、とても 便利なんだそうです。\n\n文の内容に合っているものはどれですか。',opts:['A 電子辞書は、その 中に たくさんの 辞書が 入っているので、とても 分厚いです','B 勉強を するとき、昔の 学生は 今の 学生よりもよく 辞書を 使いました','C 電子辞書を 一つ 持っているのは、何冊も 辞書を 持っているのと 同じです','D 最近の 学生は 辞書が 何冊も 入っている 重い かばんを 持ち歩いています'],a:'C'},
+    {q:'問い４：(4)ある人が「私は お寿司や お刺身も 食べられるよ」と言ったら、その人は 生の 魚を 食べることが できるということが わかります。「食べられる」という 語は、「食べることができる」という 意味ですが、近年は、そのとき、「食べられる」とは 言わずに、「食べれる」と 言うそうです。「私はどんなに 朝早くても 起きられる」であれば、「私は どんなに 朝早くても 起きれる」となります。このような 言い方は、語中の「ら」を 言わないので、「ら抜き言葉」と 言われています。\n\n「ら抜き言葉」とはどんな 言い方ですか。',opts:['A 「この部屋からは 電話が かけられません」が、「この部屋からは 電話が かけれません」となる 言い方。','B 「日本語は たくさんの 国で 勉強されています」と 言うときの「勉強される」という 言い方。','C 「先生は いつも 私たちに 親切に 話されます」と 言うときの「話される」という 言い方。','D 「食べられる」とは 言わないで、「食べることができる」と 言う 言い方。'],a:'A'},
+    {q:'問い５：(5)太陽と 月が 重なることを 日食と 言います。ふつう、晴れている 昼間であれば、太陽の 光で 外は とても 明るいのですが、太陽と 月が 重なると、月のせいで、昼間でも あたりが 少し 暗く なるのです。日食は、特別な めがねで 見ることができます。日食のとき、それで 太陽を 見ると、丸い 太陽が 少しずつ 形を 変えていくのが わかります。まるで 月のように 太陽が 欠けていくのです。しばらくすると、太陽は また 丸い 形に もどります。欠けた 月を 見ることはあっても、欠けた 太陽を 見ることは めったに ありません。\n\n日食について 間違っているのはどれですか。',opts:['A 日食は、太陽が 欠けて、丸くなくなる ようすのことです','B 日食が 起きると、まわりが 少し 暗く なります','C 日食を 見るなら、特別な めがねが 必要です','D 日食は、昼間に 見ることはできません'],a:'D'},
+  ]},
+]},
+
+// ─── LEVEL B: INTERMEDIATE ────────────────────────────────────────────────────
+{id:'B',label:'B — Intermediate',secs:[
+  {id:'B_I',label:'I — 文法',instr:'_____ に入る最も適当なものをA〜Dの中から一つ選びなさい。',type:'mcq',qs:[
+    {q:'1. 試験は、半年_____一度あります。',opts:['A より','B に','C で','D から'],a:'B'},
+    {q:'2. 友だちに 相談した_____、こころよく 手伝ってくれました。',opts:['A ところ','B と','C くせに','D からといって'],a:'A'},
+    {q:'3. 三月_____、ずいぶん 寒いですね。',opts:['A にとっては','B については','C にしては','D においては'],a:'C'},
+    {q:'4. 寮の 食堂では、ずいぶん まずいものを _____。',opts:['A 食べさせられた','B 食べさせられた','C 食べされた','D 食べさせられた'],a:'A'},
+    {q:'5. まだ２回 勝った_____。優勝するには あと３回 勝たなければならない。',opts:['A ものだ','B に相違ない','C にすぎない','D ということだ'],a:'C'},
+    {q:'6. いつ 来てもかまいません。_____、来る前に 連絡するように。',opts:['A ただし','B そこで','C しかも','D あるいは'],a:'A'},
+    {q:'7. 宇宙誕生の 秘密を 探るために、ロケットが _____された。',opts:['A 発見','B 発射','C 発行','D 発揮'],a:'B'},
+    {q:'8. 自動車は 便利な_____、安全性には まだ 問題がある。',opts:['A 反面','B 最中','C 結果','D 以上'],a:'A'},
+    {q:'9. 雨が_____ ふっています。',opts:['A ふわふわ','B どきどき','C ざあざあ','D ころころ'],a:'C'},
+    {q:'10. 野菜や 果物を 取って、_____不足を 補わなければならない。',opts:['A メニュー','B ビタミン','C オルガン','D エンジン'],a:'B'},
+  ]},
+  {id:'B_II',label:'II — 語彙',instr:'_____とほぼ同じ内容のもの、または、_____と最も関係のあるものをA〜Dの中から一つ選びなさい。',type:'mcq',qs:[
+    {q:'1. 今朝は 起きるのが おそくて、顔も 洗わずに 家を 出てしまった。',opts:['A 洗うまえに','B 洗ったあとに','C 洗わないで','D 洗わなくて'],a:'C'},
+    {q:'2. 東京駅で 小学校時代の 友人と ばったり 会った。',opts:['A いよいよ','B しばしば','C たまたま','D ますます'],a:'C'},
+    {q:'3. 田中さんは そうと 思い込んだら ブレーキが きかない。',opts:['A 止まらない','B 尋ねない','C 断らない','D 認めない'],a:'A'},
+    {q:'4. 女の人からすると、日本の 社会は まだ 平等とは 言えない。',opts:['A 女の人に 向かって 言うと','B 女の人を 含めて 言うと','C 女の人の 感じ方から 考えると','D 女の人を 入れて 考えると'],a:'C'},
+    {q:'5. あれだけ がんばったのに、一番に なれなかった。悔しくてならない。',opts:['A むしろ 悔しいと 思うべきだ','B 悔しい 気持ちを 忘れてしまいたい','C 悔しくないこともない','D 悔しさを おさえられない'],a:'D'},
+    {q:'6. この 時計は 最近 遅れがちです。',opts:['A とても 遅れています','B よく 遅れます','C 遅れてちがう 時間に なります','D 遅れを 取りもどします'],a:'B'},
+    {q:'7. 去年 スキーを 始めたところなので、まだ 初心者向きの コースでしか 滑れない。',opts:['A 初心者が 好む','B 初心者に 基づいた','C 初心者に 合った','D 初心者ばかりの'],a:'C'},
+    {q:'8. 何か 困ったことがあれば、ベテランの 吉田先生に 相談するとよい。',opts:['A 軍隊経験のある','B 信頼できる','C 生徒が あこがれる','D 長く 教師をしている'],a:'B'},
+    {q:'9. 監督の 合図と 同時に、私は 犯人役の 男を 追いかけた。',opts:['A イメージしたように','B スタートという声のすぐ後に','C ドラマの 終わる 時まで','D 台詞を くり返しながら'],a:'B'},
+    {q:'10. あそこの レストランは、値段も 高くなければ、味も 悪くない。',opts:['A 料理も けっこう おいしいし、値段も まあまあだ','B 最高級の 料理に 限って 値段が 高い','C 値段が 安い 料理しか おいしくない','D 高い 値段にもかかわらず、料理は おいしい'],a:'A'},
+  ]},
+  {id:'B_III',label:'III — 会話',instr:'_____ に入る最も適当なものをA〜Dの中から一つ選びなさい。',type:'mcq',qs:[
+    {q:'1. 鈴木さん：「遠いところ、ようこそ いらっしゃいました。何か 冷たいものでも いかがですか？」\n山口さん：「ありがとうございます。でも、急ぎますので、_____。」',opts:['A どうぞ おかまいしてください','B どうも おかまい 感謝します','C どうも かまわれましても','D どうぞ おかまいなく'],a:'D'},
+    {q:'2. 山田さん：「あ、森本さん。」\n森本さん：「あ、山田さん、久しぶりですね。」\n山田さん：「_____。」\n森本さん：「元気ですか。」\n山田さん：「はい、おかげさまで。お買い物ですか。」\n森本さん：「ええ、母の 誕生日 プレゼントを 買いに。」',opts:['A お元気でいらっしゃいますね','B ご無沙汰しております','C お邪魔しております','D 失礼しております'],a:'B'},
+    {q:'3. 石川さん：「東京スカイツリーが 完成してから、連日、人でいっぱいだね。タンさんは、もう 行った？」\nタンさん：「えっ、_____？」\n石川さん：「東京に できた 高い タワーのことだよ。アジアで 一番 高いんだって。」',opts:['A それって、何','B あれって、何','C そこって、どこ','D あそこって、どこ'],a:'A'},
+    {q:'4. マイクさん：「ジャンさん、歌 うまいね。」\nジャンさん：「そんなことないよ。マイクさん_____プロの 歌手みたいだったよ。」\nマイクさん：「え、そうかなあ。」',opts:['A なら','B でも','C こそ','D が'],a:'C'},
+    {q:'5. 渡辺さん：「この前の 大雨、大変だったでしょう。」\n山本さん：「_____。」\n渡辺さん：「そうですか。新幹線、大丈夫でしたか。」\n山本さん：「まあ、10分ほど 遅れましたが、たいしたことなかったですよ。」',opts:['A それは 知りませんでしたね','B そんなことありましたっけ','C そうでもなかったですよ','D そういえば 大変でしたね'],a:'D'},
+  ]},
+  {id:'B_IV',label:'IV — 漢字・書き方',instr:'①〜⑧の漢字の読み方をひらがなで書きなさい。また、(1)〜(7)のひらがなを漢字で書きなさい。',type:'write',
+    kanjis:[
+      {n:'①',q:'環境',a:'かんきょう'},
+      {n:'②',q:'恵まれ',a:'めぐまれ'},
+      {n:'③',q:'船',a:'ふね'},
+      {n:'④',q:'願う',a:'ねがう'},
+      {n:'⑤',q:'鉄道',a:'てつどう'},
+      {n:'⑥',q:'任せ',a:'まかせ'},
+      {n:'⑦',q:'文句',a:'もんく'},
+      {n:'⑧',q:'雇え',a:'やとえ'},
+    ],
+    hiras:[
+      {n:'(1)',q:'めい',a:'命'},
+      {n:'(2)',q:'れい',a:'令'},
+      {n:'(3)',q:'いわ',a:'祝'},
+      {n:'(4)',q:'まつり',a:'政'},
+      {n:'(5)',q:'おさ',a:'治'},
+      {n:'(6)',q:'まど',a:'窓'},
+      {n:'(7)',q:'すわ',a:'座'},
+    ]
+  },
+  {id:'B_V',label:'V — 読解',instr:'次の文章を読んで、あとの問いに答えなさい。答えはA〜Dの中から最も適当なものを一つ選びなさい。',type:'mcq',qs:[
+    {q:'問い１：下線部（１）「自分のよさを見つけていくというのは、案外に、他人のよさを見つけていくことよりも、難しい」のはなぜですか。',opts:['A 自分のよいところは、他人のよいところよりも少ないから','B 自分のよいところを見つけることははずかしいことだと思うから','C 自分では、自分のよいところよりもいやなところが気になるから','D 自分では、自分のよい部分といやな部分は本当は見えないものだから'],a:'C'},
+    {q:'問い２：下線部（２）「もっと悪い」と考えられるのはなぜですか。',opts:['A いやなところをかくすことで、他人にきらわれることになるから','B いやなところをかくしているために、とてもつかれてしまうから','C いやなところをかくすことで、自分のよいところもわからなくなるから','D いやなところをかくしているために、悪口を言わない人になれないから'],a:'A'},
+    {q:'問い３：下線部（３）「味のある人柄」とはどのような人のことですか。',opts:['A いやなところはあるけれどおもしろい人','B なにごとに対しても楽観的に生きている人','C きらわれているところばかりを他人に見せる人','D 他人からいやがられることを気にしないでする人'],a:'A'},
+    {q:'問い４：本文に述べられている、中学生のころにみられる態度として間違っているものはどれですか。',opts:['A 悪口を言われないように気をつける','B 悪いところがあっても楽観的に考える','C 他人からどう見られているかを意識する','D 他人にきらわれないように内にひきこもる'],a:'B'},
+    {q:'問い５：本文と内容が合うものはどれですか。',opts:['A 他人にイヤミや悪口を言う人はとても楽観的な人だ','B 多くの人は、中学生のころにイヤな性格になりやすい','C 自分のよさも悪さもどちらも他人にあわせてゆく方がよい','D 自分らしく生きている人はおもしろく、他人から好かれる'],a:'D'},
+  ]},
+]},
+
+// ─── LEVEL C: ADVANCED ────────────────────────────────────────────────────────
+{id:'C',label:'C — Advanced',secs:[
+  {id:'C_I',label:'I — 文法',instr:'_____ に入る最も適当なものをA〜Dの中から一つ選びなさい。',type:'mcq',qs:[
+    {q:'1. _____、君の 好きなことを 勉強しなさい。',opts:['A 古典といい、歴史といい','B 古典なり、歴史なり','C 古典によらず、歴史によらず','D 古典より、歴史より'],a:'B'},
+    {q:'2. 成功のためには、日頃の 努力が 必要なのは、あえて 言う_____。',opts:['A ところも ないものだ','B ところも ないことだ','C までも ないものだ','D までも ないことだ'],a:'D'},
+    {q:'3. どの 大学に 行ったら いいか、いまだに_____。',opts:['A 決めかねている','B 決めざるをえない','C 決めだしている','D 決めることにならない'],a:'A'},
+    {q:'4. そんなの んきなことを _____ 場合ではない。',opts:['A 言われる','B 言わせた','C 言っている','D 言った'],a:'C'},
+    {q:'5. 外国人との 親睦を _____、国際交流 パーティが 開かれた。',opts:['A 深めなければ','B 深めようと','C 深めると','D 深めるなら'],a:'B'},
+    {q:'6. 図書館で 大声を 出して 騒ぐなんて、迷惑_____。',opts:['A かけられない','B きわまりない','C まかなえない','D わきまえない'],a:'B'},
+    {q:'7. 事態の 深刻さから 考えて、何らかの 責任は _____ だろう。',opts:['A とりえない','B 逃げられない','C 負えない','D 免れない'],a:'D'},
+    {q:'8. 周りの 子ども達は、勉強も スポーツも 万能だった 私を _____ した。',opts:['A やきもき','B なよなよ','C ちやほや','D あたふた'],a:'C'},
+    {q:'9. あんなに 精神的に 疲れる 仕事は、もう _____ だ。',opts:['A ことごとく','B こりごり','C はればれ','D ほどほど'],a:'B'},
+    {q:'10. みんなに 反対される ことは、はじめから 覚悟の _____ だ。',opts:['A 上','B 下','C 本','D 末'],a:'A'},
+  ]},
+  {id:'C_II',label:'II — 語彙',instr:'_____とほぼ同じ内容のもの、または、_____と最も関係のあるものをA〜Dの中から一つ選びなさい。',type:'mcq',qs:[
+    {q:'1. 明日も 試験が あるのかと 思うと うんざりだ。',opts:['A いやだ','B 緊張する','C 心配だ','D 楽しみだ'],a:'A'},
+    {q:'2. 昼過ぎに 来た客は、いかにも 高そうな 大きな 指輪を していた。',opts:['A 普通以下の','B まさしく','C 見た限り','D 見るからに'],a:'D'},
+    {q:'3. 客が 乗り込むやいなや、タクシーは 猛スピードで 発進した。',opts:['A 乗り込んだだけで','B 乗り込むか否かを問わず','C 乗り込むとすぐに','D 乗り込むまでもなく'],a:'C'},
+    {q:'4. 散歩に 行くついでに 手紙を 郵便局に 持っていった。',opts:['A 行きがてら','B 行きがかり上','C 行きずくめ','D 行きまくり'],a:'A'},
+    {q:'5. 古代の 人が なぜ このような 建造物を つくったのか、今となっては 知るべくもない。',opts:['A 知ってはいけない','B 知りたくない','C 知らなければならない','D 知る方法がない'],a:'D'},
+    {q:'6. 来月の 予定は 流動的だ。',opts:['A 急流のように 早い','B 変わるおそれがある','C 大変 暇だ','D 非常に 忙しい'],a:'B'},
+    {q:'7. このかばんは、重い 荷物を 運ぶのに もってこいだ。',opts:['A 買いかえるべきだ','B ちょうどいい','C 不可欠だ','D 持っていかなければならない'],a:'B'},
+    {q:'8. 君の 提案は 十分 検討するに たる。',opts:['A 検討が たりていない','B 検討しているようだ','C 検討する 価値がある','D 検討する 材料になる'],a:'C'},
+    {q:'9. 彼は 何を やっても 飲み込みが 早い。',opts:['A すぐに 飽きてしまう','B すぐに 終わらせてしまう','C すぐに 元通りに なってしまう','D すぐに 理解してしまう'],a:'D'},
+    {q:'10. 問題が 公になり、ようやく 社長は 重い腰を 上げた。',opts:['A 問題解決に 取りかかった','B 問題を 指摘した','C 問題を 認識した','D 問題を 見て 見ぬふりをした'],a:'A'},
+  ]},
+  {id:'C_III',label:'III — 会話',instr:'_____ に入る最も適当なものをA〜Dの中から一つ選びなさい。',type:'mcq',qs:[
+    {q:'1. 田中さん：「珍しく、今日は 全員 そろったじゃない。」\nマナさん：「_____だから 記念に 写真でも 撮っとく？」',opts:['A 本当','B 不思議','C わざわざ','D せっかく'],a:'D'},
+    {q:'2. 河合さん：「山田さんって、一見 無愛想そうだけど、意外な 一面も あるよね。」\n田中さん：「そうそう。_____。」\n河合さん：「この間、こっちを見て、ずっと 話したそうに していたしね。」',opts:['A ああ見えて、あの人、結構 さみしがり屋だよね','B そう見えて、その人、結構 愛想があるんだよね','C 見ての 通り、あの人、あまり 愛想が ないんだよね','D 見た感じは 厳しそうだけど、少し 愛想が 残っているんだよね'],a:'A'},
+    {q:'3. 岩田さん：「コンサートの 開始時間に 間に合いそうも ないよ。」\n平井さん：「そうだね、どうしようか。」\n岩田さん：「チケット代、高かったのになあ。」\n平井さん：「せめて_____」\n岩田さん：「賛成。」',opts:['A 半額だったら よかったのに。','B 後半だけでも 聞きに 行く？','C 雨じゃなかったら 間に合うのに。','D あきらめなければならないなんて。'],a:'B'},
+    {q:'4. 鈴木さん：「来週の ご都合は いかがでしょうか。」\n佐藤さん：「木曜日の２時からなら 時間が とれますが、どういった お話ですか。」\n鈴木さん：「この前 お話しした プロジェクトの 件ですが、詳しく _____と 思いまして。」\n佐藤さん：「そうですか。実は 田中も この件に 興味を 持っていまして、いっしょに 話を 聞かせてもらっても よろしいですか。」',opts:['A 説明していただければ','B 説明させていただければ','C 説明してくだされば','D 説明してもらえれば'],a:'B'},
+    {q:'5. 田中さん：「山田さん、最近よく 内藤君と 一緒みたいだけど、付き合ってるのかなあ。」\n鈴木さん：「なんで？ ひょっとして 田中さん、山田さんに 気があるの？」\n田中さん：「そんなんじゃないよ。_____ちょっと 聞いてみただけだよ。」',opts:['A やっぱり','B だけど','C だって','D ただ'],a:'D'},
+  ]},
+  {id:'C_IV',label:'IV — 漢字・書き方',instr:'①〜⑧の漢字の読み方をひらがなで書きなさい。また、(1)〜(7)のひらがなを漢字で書きなさい。',type:'write',
+    kanjis:[
+      {n:'①',q:'鮮やか',a:'あざやか'},
+      {n:'②',q:'魅力',a:'みりょく'},
+      {n:'③',q:'手際',a:'てぎわ'},
+      {n:'④',q:'省き',a:'はぶき'},
+      {n:'⑤',q:'愚か',a:'おろか'},
+      {n:'⑥',q:'修行',a:'しゅぎょう'},
+      {n:'⑦',q:'携わって',a:'たずさわって'},
+      {n:'⑧',q:'微塵',a:'みじん'},
+    ],
+    hiras:[
+      {n:'(1)',q:'たい',a:'滞'},
+      {n:'(2)',q:'そ',a:'訴'},
+      {n:'(3)',q:'ひた',a:'浸'},
+      {n:'(4)',q:'がん',a:'頑'},
+      {n:'(5)',q:'そろ',a:'揃'},
+      {n:'(6)',q:'あく',a:'握'},
+      {n:'(7)',q:'も',a:'模'},
+    ]
+  },
+  {id:'C_V',label:'V — 読解',instr:'次の文章を読んで、あとの問いに答えなさい。答えはA〜Dの中から最も適当なものを一つ選びなさい。',type:'mcq',qs:[
+    {q:'問い１：下線部（１）に入る最も適当なものはどれですか。',opts:['A 「試供品」','B 「半製品」','C 「代用品」','D 「粗悪品」'],a:'B'},
+    {q:'問い２：下線部（２）に入る最も適当なものはどれですか。',opts:['A 視覚の発達→母親につかまる→外界への好奇心','B 移動能力→視覚の発達→外界への好奇心','C 外界への好奇心→移動能力→母親につかまる','D 母親につかまる→外界への好奇心→移動能力'],a:'D'},
+    {q:'問い３：（３）の空欄に入る言葉を本文中にある漢字２字で答えなさい。（記述問題 — 下の欄に書いてください）',opts:['A 適応性','B 樹上性','C 離巣性','D 留巣性'],a:'A'},
+    {q:'問い４：下線部(a)(b)(c)(d)のそれぞれに入る最も適当な文の組み合わせはどれですか。\n(a)－(b)－(c)－(d)',opts:['A ①－②－④－③','B ①－④－③－②','C ②－①－③－④','D ②－③－④－①'],a:'C'},
+    {q:'問い５：本文と内容が合うものはどれですか。',opts:['A 哺乳類に身体構造の変化が起きたのは、その生活様式が特殊だったからである','B 高等動物の多くは離巣性であるが、親の保護なしでは成長過程で問題が起こる','C ポルトマンの二分法は一般的には有効だが、それで説明しきれない動物もいる','D サルが森を自由に移動するためには、視覚器官の生育を待たなければならない'],a:'C'},
+  ]},
+]},
+];
+
+var curLevel=0, curSec=0, ans={}, submitted=false;
+
+function switchLevel(i){
+  curLevel=i;
+  curSec=0;
+  document.querySelectorAll('.level-tab').forEach(function(b,j){
+    b.className='level-tab'+(j===i?' active':'');
+  });
+  render();
+}
+
+function getLevel(){return LEVELS[curLevel];}
+function getSecs(){return getLevel().secs;}
+function getSec(){return getSecs()[curSec];}
+
+function buildSecTabs(){
+  var el=document.getElementById('secTabs');
+  el.innerHTML='';
+  getSecs().forEach(function(s,i){
+    var b=document.createElement('button');
+    b.className='sec-tab'+(i===curSec?' active':'');
+    b.textContent=s.label;
+    b.onclick=(function(idx){return function(){curSec=idx;render();};})(i);
+    el.appendChild(b);
+  });
+}
+
+function render(){
+  buildSecTabs();
+  var s=getSec();
+  var html='<div class="sec-title">'+s.label+'</div>';
+  html+='<p class="instr">'+s.instr+'</p>';
+
+  if(s.type==='mcq'){
+    s.qs.forEach(function(q,qi){
+      var key=s.id+'_'+qi;
+      var ua=ans[key]||'';
+      var isCorrect=submitted&&ua&&ua[0]===q.a;
+      var isWrong=submitted&&(!ua||ua[0]!==q.a);
+      html+='<div class="qblock'+(submitted?(isCorrect?' correct':' wrong'):'')+'">'+
+        '<div class="qtxt">'+q.q.replace(/\n/g,'<br>')+'</div>'+
+        '<div class="opts">';
+      q.opts.forEach(function(opt){
+        var sel=ua===opt;
+        var cls='opt';
+        if(sel) cls+=' sel';
+        if(submitted){
+          if(opt[0]===q.a) cls+=' ok';
+          else if(sel) cls+=' bad';
+        }
+        html+='<button class="'+cls+'" '+(submitted?'disabled':'')+
+          ' onclick="choose(\''+key+'\',\''+opt.replace(/\'/g,'&#39;')+'\')">'+opt+'</button>';
+      });
+      html+='</div>';
+      if(submitted){
+        var exp='正解：<strong>'+q.a+'</strong>';
+        if(!ua) exp+=' &nbsp;|&nbsp; <span style="color:#dc2626">未回答</span>';
+        html+='<div class="fb">'+exp+'</div>';
+      }
+      html+='</div>';
+    });
+  }
+
+  if(s.type==='write'){
+    if(submitted){
+      html+='<p style="font-size:13px;color:#92400e;background:#fef9c3;border:1px solid #fcd34d;border-radius:6px;padding:8px 10px;margin-bottom:12px">自己採点：正解と比べて、自分で採点してください。</p>';
+    }
+    html+='<p style="font-size:13px;font-weight:600;color:#334155;margin-bottom:8px">■ 漢字の読み方をひらがなで書いてください</p>';
+    s.kanjis.forEach(function(k,ki){
+      var key=s.id+'_k'+ki;
+      var ua=ans[key]||'';
+      html+='<div class="qblock'+(submitted?' self-mark':'')+'">'+
+        '<div class="write-row">'+
+        '<div class="write-q">'+k.n+'　<strong>'+k.q+'</strong></div>'+
+        '<div>'+
+        '<input class="write-input" type="text" placeholder="ひらがなで..." value="'+ua.replace(/"/g,'&quot;')+'" '+(submitted?'disabled':'')+
+        ' oninput="saveWrite(\''+key+'\',this.value)">'+
+        '<div class="write-ans'+(submitted?' show':'')+'">正解：'+k.a+'</div>'+
+        '</div></div></div>';
+    });
+    html+='<p style="font-size:13px;font-weight:600;color:#334155;margin:14px 0 8px">■ ひらがなを漢字で書いてください</p>';
+    s.hiras.forEach(function(h,hi){
+      var key=s.id+'_h'+hi;
+      var ua=ans[key]||'';
+      html+='<div class="qblock'+(submitted?' self-mark':'')+'">'+
+        '<div class="write-row">'+
+        '<div class="write-q">'+h.n+'　<strong>'+h.q+'</strong></div>'+
+        '<div>'+
+        '<input class="write-input" type="text" placeholder="漢字で..." value="'+ua.replace(/"/g,'&quot;')+'" '+(submitted?'disabled':'')+
+        ' oninput="saveWrite(\''+key+'\',this.value)">'+
+        '<div class="write-ans'+(submitted?' show':'')+'">正解：'+h.a+'</div>'+
+        '</div></div></div>';
+    });
+  }
+
+  document.getElementById('main').innerHTML=html;
+  document.getElementById('prevBtn').style.display=curSec===0?'none':'';
+  document.getElementById('nextBtn').style.display=curSec===getSecs().length-1?'none':'';
+  var isLast=curLevel===LEVELS.length-1&&curSec===getSecs().length-1;
+  document.getElementById('subBtn').style.display=(!submitted&&isLast)?'':'none';
+  updateProg();
+}
+
+function choose(key,opt){
+  if(submitted) return;
+  ans[key]=opt;
+  render();
+}
+
+function saveWrite(key,val){
+  ans[key]=val;
+}
+
+function move(d){
+  var secs=getSecs();
+  var newSec=curSec+d;
+  if(newSec<0){
+    if(curLevel>0){curLevel--;document.querySelectorAll('.level-tab').forEach(function(b,j){b.className='level-tab'+(j===curLevel?' active':'');});curSec=LEVELS[curLevel].secs.length-1;}
+  } else if(newSec>=secs.length){
+    if(curLevel<LEVELS.length-1){curLevel++;document.querySelectorAll('.level-tab').forEach(function(b,j){b.className='level-tab'+(j===curLevel?' active':'');});curSec=0;}
+  } else {
+    curSec=newSec;
+  }
+  render();
+}
+
+function updateProg(){
+  var tot=0,done=0;
+  LEVELS.forEach(function(lv){
+    lv.secs.forEach(function(s){
+      if(s.type==='mcq') s.qs.forEach(function(_,qi){tot++;if(ans[s.id+'_'+qi])done++;});
+    });
+  });
+  document.getElementById('prog').textContent=done+'/'+tot+' MCQ answered';
+}
+
+function submitExam(){
+  submitted=true;
+  var levelScores=[];
+  var grandC=0,grandT=0;
+  LEVELS.forEach(function(lv){
+    var lvC=0,lvT=0;
+    var secScores=[];
+    lv.secs.forEach(function(s){
+      if(s.type==='mcq'){
+        var sc=0,st=s.qs.length;
+        s.qs.forEach(function(q,qi){
+          var ua=ans[s.id+'_'+qi]||'';
+          if(ua&&ua[0]===q.a) sc++;
+        });
+        secScores.push({label:s.label,c:sc,t:st});
+        lvC+=sc; lvT+=st;
+      } else {
+        secScores.push({label:s.label,c:null,t:null,write:true});
+      }
+    });
+    levelScores.push({id:lv.id,label:lv.label,c:lvC,t:lvT,secs:secScores});
+    grandC+=lvC; grandT+=lvT;
+  });
+
+  var pct=Math.round(grandC/grandT*100);
+  var gradeClass=pct>=80?'high':pct>=65?'mid':'low';
+  var gradeText=pct>=80?'Excellent':'pct>=65?Good':'Keep practising';
+  if(pct>=80) gradeText='Excellent — strong result';
+  else if(pct>=65) gradeText='Good — above passing standard';
+  else gradeText='Keep practising';
+
+  var sh='<div class="total-row">'+
+    '<div class="total-big">'+grandC+'/'+grandT+'</div>'+
+    '<div class="total-sub">MCQ total ('+pct+'%)</div>'+
+    '<div class="grade '+gradeClass+'">'+gradeText+'</div>'+
+    '</div>';
+
+  levelScores.forEach(function(lv){
+    var lpct=lv.t>0?Math.round(lv.c/lv.t*100):0;
+    sh+='<div class="score-level">'+
+      '<div class="slevel-hdr">'+
+      '<span class="slevel-title">Level '+lv.id+' — '+lv.label+'</span>'+
+      '<span class="slevel-score">'+lv.c+'/'+lv.t+' ('+lpct+'%)</span>'+
+      '</div><div class="ssecs">';
+    lv.secs.forEach(function(ss){
+      if(ss.write){
+        sh+='<div class="ssec"><div class="ssec-label">'+ss.label.split('—')[0].trim()+'</div>'+
+          '<div class="ssec-val" style="font-size:13px;color:#92400e">Self-mark</div>'+
+          '<div class="ssec-note">See answers in review</div></div>';
+      } else {
+        sh+='<div class="ssec"><div class="ssec-label">'+ss.label.split('—')[0].trim()+'</div>'+
+          '<div class="ssec-val">'+ss.c+'/'+ss.t+'</div>'+
+          '<div class="ssec-note">'+Math.round(ss.c/ss.t*100)+'%</div></div>';
+      }
+    });
+    sh+='</div></div>';
+  });
+
+  sh='<div class="scorebox">'+sh+'</div>';
+  document.getElementById('main').innerHTML=sh;
+  document.getElementById('navBar').innerHTML=
+    '<button class="btn" onclick="reviewAnswers()">Review all answers</button>'+
+    '<button class="btn" onclick="retake()" style="margin-left:4px">Retake exam</button>'+
+    '<button class="btn primary" id="scoreBackBtn" style="display:none;margin-left:4px" onclick="showScoreScreen()">Back to score</button>';
+  document.getElementById('secTabs').innerHTML='';
+  document.querySelectorAll('.level-tab').forEach(function(b){b.style.pointerEvents='none';b.style.opacity='.5';});
+}
+
+var savedScoreHTML='';
+function reviewAnswers(){
+  savedScoreHTML=document.getElementById('main').innerHTML;
+  curLevel=0; curSec=0;
+  document.querySelectorAll('.level-tab').forEach(function(b,j){
+    b.className='level-tab'+(j===0?' active':'');
+    b.style.pointerEvents='';b.style.opacity='';
+  });
+  document.getElementById('navBar').innerHTML=
+    '<button class="btn" id="prevBtn" onclick="move(-1)">← Prev</button>'+
+    '<button class="btn" id="nextBtn" onclick="move(1)">Next →</button>'+
+    '<span class="prog" id="prog"></span>'+
+    '<button class="btn primary" onclick="showScoreScreen()" style="margin-left:auto">Back to score</button>';
+  render();
+}
+
+function showScoreScreen(){
+  document.getElementById('main').innerHTML=savedScoreHTML;
+  document.getElementById('navBar').innerHTML=
+    '<button class="btn" onclick="reviewAnswers()">Review all answers</button>'+
+    '<button class="btn" onclick="retake()" style="margin-left:4px">Retake exam</button>';
+  document.getElementById('secTabs').innerHTML='';
+  document.querySelectorAll('.level-tab').forEach(function(b){b.style.pointerEvents='none';b.style.opacity='.5';});
+}
+
+function retake(){
+  ans={};submitted=false;curLevel=0;curSec=0;savedScoreHTML='';
+  document.querySelectorAll('.level-tab').forEach(function(b,j){
+    b.className='level-tab'+(j===0?' active':'');
+    b.style.pointerEvents='';b.style.opacity='';
+  });
+  document.getElementById('navBar').innerHTML=
+    '<button class="btn" id="prevBtn" onclick="move(-1)">← Prev</button>'+
+    '<button class="btn" id="nextBtn" onclick="move(1)">Next →</button>'+
+    '<button class="btn primary" id="subBtn" style="display:none" onclick="submitExam()">Submit exam</button>'+
+    '<span class="prog" id="prog"></span>';
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
